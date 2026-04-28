@@ -10,7 +10,7 @@ sidebar:
 use_math: false
 ---
 
-### Restriction
+### Restriction:
 Restriction은 정의역에 조건을 추가한 함수입니다.
 
 함수 $f(x)$가 있다고 했을 때, 함수 $f(x)$에 대하여 restriction 했다는 뜻은 정의역을 제한하는 것, 즉 정의역을 줄인다는 뜻입니다.
@@ -38,4 +38,46 @@ Closedness는 패쇄성 이라는 뜻을 가지고 있습니다.<br>
 
 예를 들면 실수 $\mathbb{R}$은 사칙 연산의 결과에 대하여 자기 자신으로 들어오지만 $\mathbb{N}$은 오직 +에 대해서만 자기 자신의 집합으로 들어오고 나머지 연산은 자기 자신으로 들어오지 않기 때문에 $\mathbb{R}$은 closedness를 만족하고 $\mathbb{N}$는 clsedness를 만족하지 않습니다.
 
+#### 요약:
+연산의 결과가 자기 자신의 집합으로 들어오면 closedness라고 할 수 있다.
+
+
+### Restriction and Closedness:
+Restriction은 정의역을 자신의 부분집합으로 제한하고 closedness은 연산의 결과가 자기 자신의 집합으로 들어와야 합니다.
+
+이 둘을 결합하면 정의역을 자신의 부분집합으로 제한하고 그 집합이 연산의 결과에 대하여 닫혀있다는 뜻을 가집니다.
+
+Vector space $V$가 주어졌을 때, $V$의 restriction과 closedness를 적용하면 $W \subset V$인 $W$에 대하여 $V$의 선형연산인 binary operation과 sclar multiplication의 결과가 $W$로 다시 들어간다는 뜻입니다.
+
+위의 말을 수식으로 적으면 다음과 같습니다.
+
+$+|_{W\times W} : W \times W \rightarrow W$
+
+Note: vector space $V$에서 binary operation의 domain은 $V \times V$입니다. 따라서 제한되는 부분과 domain이 $W \times W$가 됩니다.
+
+#### 요약:
+restriction과 closedness를 집합에 동시에 적용하면서 만족하는 방법은 같은 부분집합간 연산의 결과는 해당 부분집합의 원소가 되어야한다.
+
+
+### Subspace Test:
+
+우선 subspace는 공집합이 아니며 Vector space의 부분집합이면서 연산을 물려받아 다시 Vector space가 되면(즉, 8가지 조건을 만족하면) 해당 Vector space의 subspace라고 할 수 있습니다.
+
+여기에서 연산을 물려받는 다는 것은 Vector space에 restriction과 closedness를 적용한 것입니다. 그렇게 정의하면 restriction된 $V$의 부분집합은 $V$의 연산을 사용해서 계산하는 것이기 때문에 "물려 받는다." 라는 표현이 해당 개념을 표현하는데에 정확해집니다.
+
+각 집합이 subspace가 됨을 보이기 위해선 8가지 조건을 만족하는지 모두 확인해야 합니다. 
+
+하지만 이는 너무 귀찮은 작업이여서 우리는 마법같은 방법을 사용해서 closedness를 만족하는지만 확인한다면 8가지 조건을 만족하지 않아도 됨을 보일 것입니다.
+
+우리가 보여야 하는 것은 다음과 같습니다. 
+
+$V$는 $F$-vector space, $W \le V$가 주어졌을 때 if and only if(필요충분 조건) $w_1 + w_2 \in W$ and $cw_1 \in W, c \in F$
+
+이는 $W$가 $V$의 subspace가 되는 조건은 오직 $w_1 + w_2 \in W$ and $cw_1 \in W, c \in F$을 만족하면 된다는 뜻입니다.
+
+if and only if는 한 쪽을 가정하고 만족함을 보이는 과정을 왔다갔다 보여주면 됩니다.
+
+하지만 $W \le V$일 때, $w_1 + w_2 \in W$ and $cw_1 \in W, c \in F$가 만족하는 것은 당연하기 때문에 보일 필요가 없습니다.
+
+따라서 우리는 $w_1 + w_2 \in W$ and $cw_1 \in W, c \in F$를 만족할 때, $W \le V$임을 보이면 끝입니다.
 

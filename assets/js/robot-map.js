@@ -78,11 +78,12 @@
     data.nodes.forEach(function (n) { n.el.classList.toggle('on', ids.indexOf(n.id) >= 0); });
   }
   function showEdge(item) { mark([item.d.from, item.d.to], [item]); info.textContent = item.text; }
+  function full(n) { return n.label + (n.file ? ' (' + n.file + ')' : ''); } // 한글 이름이면 실제 파일 이름도 함께
   function status(n) {
     if (n.note) return n.label + ' (★1): ' + n.note;
     if (n.status === 'planned') return n.label + ': 아직 구현 전이라 글이 없습니다.';
     var next = n.no && byId[data.study[n.no]];
-    return (n.no ? n.no + '번 ' : '') + n.label + (n.url ? '' : ': 글 작성 전입니다.') + (next ? ' · 다음은 ' + (n.no + 1) + '번 ' + next.label : '');
+    return (n.no ? n.no + '번 ' : '') + full(n) + (n.url ? '' : ': 글 작성 전입니다.') + (next ? ' · 다음은 ' + (n.no + 1) + '번 ' + next.label : '');
   }
   function showNode(n) {
     var list = edges.filter(function (e) { return e.d.from === n.id || e.d.to === n.id; });
@@ -104,7 +105,7 @@
   data.nodes.forEach(function (n) {
     var attrs = { 'class': 'node node--' + n.kind + ' node--' + n.status };
     if (n.url) attrs.href = window.BASEURL + n.url; else { attrs.tabindex = 0; attrs.role = 'button'; }
-    if (n.no) attrs['aria-label'] = n.no + '번 ' + n.label + ', 중요도 ' + n.star;
+    if (n.no) attrs['aria-label'] = n.no + '번 ' + full(n) + ', 중요도 ' + n.star;
     var g = el(n.url ? 'a' : 'g', attrs, nodeLayer);
     n.el = g;
     el('rect', { x: n.x - NW / 2, y: n.y - NH / 2, width: NW, height: NH, rx: n.kind === 'concept' ? 18 : 0 }, g);
@@ -141,7 +142,46 @@
     });
   });
 
-  function clear() { pinned = null; tip.hidden = true; data.nodes.forEach(function (n) { n.el.classList.remove('pinned'); }); restore(); }
+  // 왼쪽 번호 목록: 번호에 올리면 그 블록 하나만 또렷하게 보인다
+  var nav = document.getElementById('rmap-nav'), box = svg.parentNode, navOn = null;
+  function focusOne(n) {
+    showNode(n); mark([n.id], []);
+    if (box.scrollWidth > box.clientWidth) {
+      var r = n.el.getBoundingClientRect(), b = box.getBoundingClientRect();
+      box.scrollTo({ left: box.scrollLeft + r.left - b.left - (b.width - r.width) / 2 });
+    }
+  }
+  data.groups.forEach(function (gr) {
+    var list = data.study.filter(function (id) { return byId[id].group === gr.id; });
+    if (!list.length) return;
+    var row = document.createElement('div'), head = document.createElement('b');
+    head.textContent = gr.title.charAt(0); head.title = gr.title; row.appendChild(head); nav.appendChild(row);
+    list.forEach(function (id) {
+      var n = byId[id], a = document.createElement('a'), touch = false;
+      a.href = window.BASEURL + n.url; a.textContent = n.no; a.setAttribute('aria-label', n.no + '번 ' + full(n));
+      row.appendChild(a);
+      function show() {
+        focusOne(n);
+        var r = a.getBoundingClientRect(), side = getComputedStyle(nav.parentNode).display === 'flex';
+        tip.textContent = n.no + '. ' + full(n); tip.hidden = false;
+        tip.style.left = Math.min((side ? nav.getBoundingClientRect().right : r.left) + window.pageXOffset + 2, document.documentElement.clientWidth - tip.offsetWidth - 8) + 'px';
+        tip.style.top = (side ? r.top + window.pageYOffset - 6 : r.top + window.pageYOffset - tip.offsetHeight - 4) + 'px';
+        var k = tip.getBoundingClientRect(), q = n.el.getBoundingClientRect(); // 이름표가 그 블록을 가리면 오른쪽으로 비킨다
+        if (side && k.right > q.left && k.left < q.right && k.bottom > q.top && k.top < q.bottom) tip.style.left = (q.right + window.pageXOffset + 6) + 'px';
+      }
+      function hide() { tip.hidden = true; restore(); }
+      a.addEventListener('mouseenter', show); a.addEventListener('mouseleave', hide);
+      a.addEventListener('focus', show); a.addEventListener('blur', hide);
+      a.addEventListener('pointerdown', function (ev) { touch = ev.pointerType === 'touch'; });
+      a.addEventListener('click', function (ev) { // 터치에서는 첫 탭이 선택, 두 번째 탭이 이동
+        if (!touch || navOn === n.id) return;
+        ev.preventDefault(); clear(); navOn = n.id;
+        pinned = function () { focusOne(n); }; show();
+      });
+    });
+  });
+
+  function clear() { navOn = null; pinned = null; tip.hidden = true; data.nodes.forEach(function (n) { n.el.classList.remove('pinned'); }); restore(); }
   svg.addEventListener('click', clear);
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') clear(); });
 })();

@@ -68,21 +68,21 @@ nodes:
   - { id: "param", group: "ros", label: "Parameter", kind: "concept", star: 3, status: "done", url: "/robot/parameter/", col: 2, row: 0 }
   - { id: "launch", group: "ros", label: "Launch", kind: "concept", star: 3, status: "done", url: "/robot/launch/", col: 0, row: 1 }
   - { id: "debug", group: "ros", label: "ROS 2 디버깅 도구", kind: "concept", star: 4, status: "done", url: "/robot/ros2_debugging/", col: 3, row: 2 }
-  - { id: "c_pub", group: "ros", label: "거리 발행 코드", kind: "code", star: 3, status: "done", url: "/robot/distance_publisher_code/", col: 1, row: 1 }
-  - { id: "c_sub", group: "ros", label: "거리 구독 코드", kind: "code", star: 3, status: "done", url: "/robot/distance_subscriber_code/", col: 2, row: 1 }
-  - { id: "c_dlaunch", group: "ros", label: "거리 launch 코드", kind: "code", star: 2, status: "done", url: "/robot/distance_launch_code/", col: 0, row: 0 }
-  - { id: "c_gserver", group: "ros", label: "안내 모드 서버", kind: "code", star: 3, status: "done", url: "/robot/guide_mode_server_code/", col: 0, row: 3 }
-  - { id: "c_gclient", group: "ros", label: "안내 모드 클라이언트", kind: "code", star: 2, status: "done", url: "/robot/guide_mode_client_code/", col: 0, row: 4 }
-  - { id: "c_fserver", group: "ros", label: "Fibonacci 서버", kind: "code", star: 3, status: "done", url: "/robot/fibonacci_action_server_code/", col: 2, row: 4 }
-  - { id: "c_fclient", group: "ros", label: "Fibonacci 클라이언트", kind: "code", star: 4, status: "done", url: "/robot/fibonacci_action_client_code/", col: 1, row: 4 }
+  - { id: "c_pub", group: "ros", label: "거리 발행 코드", file: "distance_publisher.py", kind: "code", star: 3, status: "done", url: "/robot/distance_publisher_code/", col: 1, row: 1 }
+  - { id: "c_sub", group: "ros", label: "거리 구독 코드", file: "distance_subscriber.py", kind: "code", star: 3, status: "done", url: "/robot/distance_subscriber_code/", col: 2, row: 1 }
+  - { id: "c_dlaunch", group: "ros", label: "거리 launch 코드", file: "distance_launch.py", kind: "code", star: 2, status: "done", url: "/robot/distance_launch_code/", col: 0, row: 0 }
+  - { id: "c_gserver", group: "ros", label: "안내 모드 서버", file: "guide_mode_server.py", kind: "code", star: 3, status: "done", url: "/robot/guide_mode_server_code/", col: 0, row: 3 }
+  - { id: "c_gclient", group: "ros", label: "안내 모드 클라이언트", file: "guide_mode_client.py", kind: "code", star: 2, status: "done", url: "/robot/guide_mode_client_code/", col: 0, row: 4 }
+  - { id: "c_fserver", group: "ros", label: "Fibonacci 서버", file: "fibonacci_action_server.py", kind: "code", star: 3, status: "done", url: "/robot/fibonacci_action_server_code/", col: 2, row: 4 }
+  - { id: "c_fclient", group: "ros", label: "Fibonacci 클라이언트", file: "fibonacci_action_client.py", kind: "code", star: 4, status: "done", url: "/robot/fibonacci_action_client_code/", col: 1, row: 4 }
   - { id: "diff", group: "sim", label: "차동 구동·odometry", kind: "concept", star: 5, status: "done", url: "/robot/diff_drive/", col: 5, row: 4 }
   - { id: "urdf", group: "sim", label: "URDF·SDF·xacro", kind: "concept", star: 4, status: "done", url: "/robot/urdf_sdf_xacro/", col: 7, row: 3 }
   - { id: "tf", group: "sim", label: "TF 좌표 트리", kind: "concept", star: 5, status: "done", url: "/robot/tf_tree/", col: 4, row: 4 }
   - { id: "simtime", group: "sim", label: "시뮬레이션 시간", kind: "concept", star: 4, status: "done", url: "/robot/sim_time/", col: 4, row: 2 }
   - { id: "bridge", group: "sim", label: "Gazebo 브리지", kind: "concept", star: 4, status: "done", url: "/robot/gazebo_bridge/", col: 7, row: 0 }
   - { id: "lidar", group: "sim", label: "2D LiDAR", kind: "concept", star: 4, status: "done", url: "/robot/lidar/", col: 7, row: 4 }
-  - { id: "c_urdf", group: "sim", label: "로봇 모델 xacro", kind: "code", star: 4, status: "done", url: "/robot/robot_urdf_code/", col: 6, row: 3 }
-  - { id: "c_gazebo", group: "sim", label: "Gazebo 설정 xacro", kind: "code", star: 3, status: "done", url: "/robot/robot_gazebo_code/", col: 6, row: 4 }
+  - { id: "c_urdf", group: "sim", label: "로봇 모델 xacro", file: "guide_robot.urdf.xacro", kind: "code", star: 4, status: "done", url: "/robot/robot_urdf_code/", col: 6, row: 3 }
+  - { id: "c_gazebo", group: "sim", label: "Gazebo 설정 xacro", file: "guide_robot.gazebo.xacro", kind: "code", star: 3, status: "done", url: "/robot/robot_gazebo_code/", col: 6, row: 4 }
   - { id: "c_sim", group: "sim", label: "sim.launch.py", kind: "code", star: 3, status: "done", url: "/robot/sim_launch_code/", col: 5, row: 2 }
   - { id: "c_bridge", group: "sim", label: "bridge.yaml", kind: "code", star: 2, status: "done", url: "/robot/bridge_yaml_code/", col: 6, row: 0 }
   - { id: "c_world", group: "sim", label: "test_room.sdf", kind: "code", star: 2, status: "done", url: "/robot/test_room_code/", col: 5, row: 0 }
@@ -103,8 +103,8 @@ nodes:
   - { id: "c_slaunch", group: "slam", label: "slam.launch.py", kind: "code", star: 3, status: "done", url: "/robot/slam_launch_code/", col: 1, row: 6 }
   - { id: "c_slamyaml", group: "slam", label: "slam_toolbox.yaml", kind: "code", star: 3, status: "done", url: "/robot/slam_toolbox_code/", col: 3, row: 8 }
   - { id: "c_safetyyaml", group: "safety", label: "safety.yaml", kind: "code", star: 2, status: "done", url: "/robot/safety_yaml_code/", col: 8, row: 2 }
-  - { id: "c_tgate", group: "safety", label: "게이트 로직 시험", kind: "code", star: 3, status: "done", url: "/robot/test_gate_logic_code/", col: 9, row: 1 }
-  - { id: "c_tmetrics", group: "slam", label: "지도 채점 시험", kind: "code", star: 3, status: "done", url: "/robot/test_map_metrics_code/", col: 1, row: 7 }
+  - { id: "c_tgate", group: "safety", label: "게이트 로직 시험", file: "test_gate_logic.py", kind: "code", star: 3, status: "done", url: "/robot/test_gate_logic_code/", col: 9, row: 1 }
+  - { id: "c_tmetrics", group: "slam", label: "지도 채점 시험", file: "test_map_metrics.py", kind: "code", star: 3, status: "done", url: "/robot/test_map_metrics_code/", col: 1, row: 7 }
   - { id: "n_verify", group: "safety", label: "verify_m1.py", kind: "code", star: 1, status: "done", note: "M1 기능 기준을 자동으로 다시 확인하는 회귀 검증 스크립트입니다.", col: 8, row: 0 }
   - { id: "n_rviz", group: "sim", label: "RViz 화면 설정", kind: "code", star: 1, status: "done", note: "sim.rviz와 slam.rviz. 시뮬레이션·SLAM 화면 배치를 저장한 파일입니다.", col: 7, row: 2 }
   - { id: "n_build", group: "sim", label: "패키지 빌드 설정", kind: "code", star: 1, status: "done", note: "package.xml, CMakeLists.txt, setup.py, setup.cfg. 패키지의 의존성·실행 노드·설치 규칙을 정합니다.", col: 5, row: 3 }

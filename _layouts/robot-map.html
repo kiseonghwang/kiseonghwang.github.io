@@ -12,7 +12,10 @@ layout: default
     <span>학습 깊이 ★5 직접 다시 씀 · ★4 뼈대 보고 구현 · ★3 읽고 고침 · ★2 입출력 파악 · ★1 위치만</span>
     <span><i class="k k--no">1</i><b>공부 순서</b> (묶음마다 <b>여기서 시작</b>부터)</span>
   </p>
+  <div class="rmap__body">
+  <nav id="rmap-nav" class="rmap__nav" aria-label="공부 순서"></nav>
   <div class="rmap__scroll"><svg id="rmap" role="group" aria-label="로봇 프로젝트 글 지도"></svg></div>
+  </div>
   <p id="rmap-info" class="rmap__info" aria-live="polite">선에 마우스를 올리거나 눌러 관계를 확인하세요.</p>
 </div>
 <script>window.ROBOT_MAP = {{ site.data.robot_map | jsonify }}; window.BASEURL = {{ site.baseurl | default: "" | jsonify }};</script>

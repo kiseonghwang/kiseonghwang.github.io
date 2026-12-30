@@ -28,6 +28,13 @@ layout: default
   </section>
 {% endif %}
 
+  {% if paginator == nil or paginator.page == 1 %}
+  <a class="home__map" href="{{ '/categories/robot/' | relative_url }}">
+    <strong>AI 안내 로봇 프로젝트 지도 →</strong>
+    <span>ROS 2·Gazebo로 만드는 시뮬레이션 로봇. 개념과 코드를 한 장의 지도에서 따라갑니다.</span>
+  </a>
+  {% endif %}
+
   <div class="home__columns">
     {% if paginator == nil or paginator.page == 1 %}
     <section>
@@ -42,12 +49,20 @@ layout: default
     <section>
       <h2>최근 글</h2>
       <ul>
-        {% assign posts = paginator.posts | default: site.posts %}
-        {% for post in posts %}
+        {% comment %} Robot 글은 지도에서 보므로 최근 글에서 뺀다 {% endcomment %}
+        {% assign posts = site.posts | where_exp: "p", "p.categories[0] != 'Robot'" %}
+        {% assign per = site.paginate %}
+        {% assign page_no = paginator.page | default: 1 %}
+        {% assign skip = page_no | minus: 1 | times: per %}
+        {% for post in posts limit: per offset: skip %}
         <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><small>{{ post.date | date: "%Y.%m.%d" }}</small></li>
         {% endfor %}
       </ul>
-      {% include paginator.html %}
+      {% assign shown = skip | plus: per %}
+      <p>
+        {% if page_no > 1 %}<a href="{% if page_no == 2 %}{{ '/' | relative_url }}{% else %}{% assign prev_no = page_no | minus: 1 %}{{ site.paginate_path | replace: ':num', prev_no | relative_url }}{% endif %}">← 새 글</a>{% endif %}
+        {% if posts.size > shown %}{% assign next_no = page_no | plus: 1 %}<a href="{{ site.paginate_path | replace: ':num', next_no | relative_url }}">이전 글 →</a>{% endif %}
+      </p>
     </section>
   </div>
 </div>

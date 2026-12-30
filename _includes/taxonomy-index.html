@@ -1,12 +1,14 @@
 {% assign groups = include.taxonomies | sort %}
 <ul class="index__chips">
-  {% for g in groups %}<li><a href="#{{ g[0] | slugify }}">{{ g[0] | replace: '_', ' ' }} <span>{{ g[1].size }}</span></a></li>{% endfor %}
+  {% for g in groups %}<li><a href="{% if g[0] == 'Robot' %}{{ '/categories/robot/' | relative_url }}{% else %}#{{ g[0] | slugify }}{% endif %}">{{ g[0] | replace: '_', ' ' }} <span>{{ g[1].size }}</span></a></li>{% endfor %}
 </ul>
 {% for g in groups %}
   <section id="{{ g[0] | slugify }}" class="index__group">
     <h2>{{ g[0] | replace: '_', ' ' }}</h2>
+    {% if g[0] == 'Robot' %}<p><a href="{{ '/categories/robot/' | relative_url }}">전체 지도에서 보기 →</a></p>{% else %}
     <ol>
       {% for post in g[1] %}<li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><time>{{ post.date | date: "%Y.%m.%d" }}</time></li>{% endfor %}
     </ol>
+    {% endif %}
   </section>
 {% endfor %}

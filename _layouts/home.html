@@ -1,20 +1,53 @@
 ---
-layout: archive
+layout: default
 ---
+{% assign h = site.data.home %}
+<div id="main" role="main" class="home">
+{% if paginator == nil or paginator.page == 1 %}
+  <header class="home__intro">
+    <h1>{{ h.name_ko }} <span lang="en">{{ h.name_en }}</span></h1>
+    <div>
+      <p class="home__lead">{{ h.intro }}</p>
+      <p class="home__meta">{{ h.affiliation }}<br>{{ h.history }}</p>
+      <p class="home__links">{% for l in h.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+    </div>
+  </header>
 
-{{ content }}
-
-<h3 class="archive__subtitle">{{ site.data.ui-text[site.locale].recent_posts | default: "Recent Posts" }}</h3>
-
-{% if paginator %}
-  {% assign posts = paginator.posts %}
-{% else %}
-  {% assign posts = site.posts %}
+  {% assign f = h.featured %}
+  <section class="home__featured">
+    <p class="home__status">{{ f.status }}</p>
+    <h2><a href="{{ f.url | relative_url }}">{{ f.title }}</a></h2>
+    <p>{{ f.summary }}</p>
+    <dl class="home__metrics">
+      {% for m in f.metrics %}<div><dt>{{ m.label }}</dt><dd>{{ m.value }}</dd></div>{% endfor %}
+    </dl>
+    <figure>
+      <a href="{{ f.figure | relative_url }}"><img src="{{ f.figure | relative_url }}" alt="WSPolypNet 전체 파이프라인"></a>
+      <figcaption><b>Fig. 1</b> {{ f.caption }}</figcaption>
+    </figure>
+  </section>
 {% endif %}
 
-{% assign entries_layout = page.entries_layout | default: 'list' %}
-<div class="entries-{{ entries_layout }}">
-  {% include documents-collection.html entries=posts type=entries_layout %}
+  <div class="home__columns">
+    {% if paginator == nil or paginator.page == 1 %}
+    <section>
+      <h2>연구 · 프로젝트</h2>
+      <ul>
+        {% for w in h.works %}
+        <li>{% if w.url %}<a href="{{ w.url }}">{{ w.title }}</a>{% else %}<span>{{ w.title }}</span>{% endif %}<small>{{ w.meta }}</small></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    <section>
+      <h2>최근 글</h2>
+      <ul>
+        {% assign posts = paginator.posts | default: site.posts %}
+        {% for post in posts %}
+        <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><small>{{ post.date | date: "%Y.%m.%d" }}</small></li>
+        {% endfor %}
+      </ul>
+      {% include paginator.html %}
+    </section>
+  </div>
 </div>
-
-{% include paginator.html %}

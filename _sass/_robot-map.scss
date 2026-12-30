@@ -10,6 +10,7 @@
   .k--concept { border-radius: 1rem; }
   .k--done { border-color: $deep; background: $deep; }
   .k--planned { border: 1.5px dashed $muted; }
+  .k--no { width: 1.1rem; height: 1.1rem; border-width: 1px; border-radius: 50%; color: $ink; font-size: .68rem; font-style: normal; font-weight: 700; line-height: 1rem; text-align: center; vertical-align: 0; }
 }
 .rmap__scroll { overflow-x: auto; }
 #rmap { display: block; width: 100%; min-width: 1100px; height: auto; max-height: calc(100vh - 11rem); margin: 0 auto;
@@ -23,6 +24,8 @@
   .node__star { font-size: 10px; }
   .node--done { rect { fill: $deep; stroke: $deep; } text { fill: $cream; } }
   .node--planned { rect { fill: $paper; stroke: $muted; stroke-dasharray: 5 3; } text { fill: $muted; } }
+  .node .no { fill: $paper; stroke: $ink; stroke-width: 1.2; }
+  .node .no__text { fill: $ink; font-size: 10.5px; font-weight: 700; }
   .node .start { fill: $paper; stroke: $ink; stroke-width: 1; }
   .node .start__text { fill: $ink; font-size: 10px; font-weight: 700; }
   .node:focus { outline: none; rect:first-child { stroke: $ink; stroke-width: 4; } }

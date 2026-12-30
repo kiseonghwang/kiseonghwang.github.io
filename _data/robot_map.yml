@@ -1,6 +1,57 @@
 # 로봇 맵 데이터. 글을 추가할 때는 이 파일만 고친다.
 # col,row 를 생략하면 묶음 안 빈 칸에 자동 배치된다. title_dx 는 선을 피해 묶음 제목을 오른쪽으로 옮기는 값.
-start: node
+start: [node, urdf, gate, grid] # 묶음마다 "여기서 시작"을 붙일 노드
+# 공부 순서. 지도의 번호는 이 목록의 차례대로 매겨진다. 순서를 바꾸려면 여기서 위치만 옮긴다.
+study:
+  # ① ROS 2 기초
+  - node
+  - topic
+  - c_pub
+  - param
+  - c_sub
+  - qos
+  - launch
+  - c_dlaunch
+  - service
+  - c_gserver
+  - c_gclient
+  - executor
+  - action
+  - c_fserver
+  - c_fclient
+  - debug
+  # ② 로봇 모델·시뮬레이션
+  - urdf
+  - c_urdf
+  - diff
+  - lidar
+  - c_gazebo
+  - c_world
+  - bridge
+  - c_bridge
+  - simtime
+  - tf
+  - c_sim
+  # ③ 안전
+  - gate
+  - c_gatelogic
+  - c_tgate
+  - c_safetyyaml
+  - c_gate
+  # ④ 지도 작성
+  - grid
+  - c_grid
+  - se2
+  - c_se2
+  - match
+  - slam
+  - c_slamyaml
+  - c_slaunch
+  - c_monitor
+  - exp
+  - c_metrics
+  - c_tmetrics
+  - c_eval
 groups:
   - { id: ros, title: "① ROS 2 기초", cols: [0, 3], rows: [0, 4] }
   - { id: sim, title: "② 로봇 모델·시뮬레이션", cols: [4, 7], rows: [0, 4] }

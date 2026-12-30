@@ -24,6 +24,7 @@
       for (var c = g.cols[0]; c <= g.cols[1]; c++)
         if (n.col == null && !used[c + ',' + r]) { n.col = c; n.row = r; used[c + ',' + r] = true; }
   });
+  data.study.forEach(function (id, i) { byId[id].no = i + 1; }); // 공부 순서 번호
   data.nodes.forEach(function (n) { n.x = n.col * CW + CW / 2; n.y = rowY(n.row) + RH / 2; });
 
   var maxCol = Math.max.apply(null, data.nodes.map(function (n) { return n.col; }));
@@ -80,7 +81,8 @@
   function status(n) {
     if (n.note) return n.label + ' (★1): ' + n.note;
     if (n.status === 'planned') return n.label + ': 아직 구현 전이라 글이 없습니다.';
-    return n.label + (n.url ? '' : ': 글 작성 전입니다.');
+    var next = n.no && byId[data.study[n.no]];
+    return (n.no ? n.no + '번 ' : '') + n.label + (n.url ? '' : ': 글 작성 전입니다.') + (next ? ' · 다음은 ' + (n.no + 1) + '번 ' + next.label : '');
   }
   function showNode(n) {
     var list = edges.filter(function (e) { return e.d.from === n.id || e.d.to === n.id; });
@@ -102,6 +104,7 @@
   data.nodes.forEach(function (n) {
     var attrs = { 'class': 'node node--' + n.kind + ' node--' + n.status };
     if (n.url) attrs.href = window.BASEURL + n.url; else { attrs.tabindex = 0; attrs.role = 'button'; }
+    if (n.no) attrs['aria-label'] = n.no + '번 ' + n.label + ', 중요도 ' + n.star;
     var g = el(n.url ? 'a' : 'g', attrs, nodeLayer);
     n.el = g;
     el('rect', { x: n.x - NW / 2, y: n.y - NH / 2, width: NW, height: NH, rx: n.kind === 'concept' ? 18 : 0 }, g);
@@ -111,9 +114,13 @@
     nodeLayer.appendChild(g);
     var len = label.getComputedTextLength();
     if (len > NW - 10) { label.setAttribute('textLength', NW - 10); label.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
-    if (n.id === data.start) {
-      el('rect', { x: n.x + 6, y: n.y - NH / 2 - 9, width: 68, height: 14, 'class': 'start' }, g);
-      el('text', { x: n.x + 40, y: n.y - NH / 2 + 2, 'class': 'start__text' }, g, '여기서 시작');
+    if (n.no) { // 오른쪽 위 공부 순서 번호
+      el('circle', { cx: n.x + NW / 2 - 2, cy: n.y - NH / 2 - 3, r: 9, 'class': 'no' }, g);
+      el('text', { x: n.x + NW / 2 - 2, y: n.y - NH / 2 + 1, 'class': 'no__text' }, g, String(n.no));
+    }
+    if (data.start.indexOf(n.id) >= 0) { // 왼쪽 아래 시작 표시
+      el('rect', { x: n.x - 60, y: n.y + NH / 2 - 3, width: 56, height: 14, 'class': 'start' }, g);
+      el('text', { x: n.x - 32, y: n.y + NH / 2 + 8, 'class': 'start__text' }, g, '여기서 시작');
     }
     g.addEventListener('mouseenter', function () { showNode(n); });
     g.addEventListener('mouseleave', restore);

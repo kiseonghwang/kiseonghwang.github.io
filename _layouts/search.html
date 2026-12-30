@@ -1,25 +1,12 @@
 ---
 layout: default
 ---
-
-{% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
-  {% include page__hero.html %}
-{% endif %}
-
-{% if page.url != "/" and site.breadcrumbs %}
-  {% unless paginator %}
-    {% include breadcrumbs.html %}
-  {% endunless %}
-{% endif %}
-
-<div id="main" role="main">
-  {% include sidebar.html %}
-
-  <div class="archive">
-    {% unless page.header.overlay_color or page.header.overlay_image %}
-      <h1 id="page-title" class="page__title"{% if page.locale %} lang="{{ page.locale }}"{% endif %}>{{ page.title }}</h1>
-    {% endunless %}
-
+<div id="main" role="main" class="index index--search">
+  <header class="post__head"><div class="post__wrap">
+    <h1 class="page__title">{{ page.title }}</h1>
+    <p class="index__count">글 {{ site.posts.size }}편에서 찾기</p>
+  </div></header>
+  <div class="post__wrap">
     {{ content }}
 
     {%- assign search_provider = site.search_provider | default: "lunr" -%}

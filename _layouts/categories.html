@@ -1,7 +1,13 @@
 ---
-layout: archive
+layout: default
 ---
-
-{{ content }}
-
-{% include posts-taxonomy.html taxonomies=site.categories %}
+<div id="main" role="main" class="index">
+  <header class="post__head"><div class="post__wrap">
+    <h1 class="page__title">{{ page.title }}</h1>
+    <p class="index__count">{{ site.categories.size }}개 분류 · 글 {{ site.posts.size }}편</p>
+  </div></header>
+  <div class="post__wrap">
+    {{ content }}
+    {% include taxonomy-index.html taxonomies=site.categories %}
+  </div>
+</div>

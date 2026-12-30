@@ -1,0 +1,29 @@
+# 첫 화면 내용. 확인된 사실만 적는다.
+name_ko: "황기성"
+name_en: "Giseong Hwang"
+intro: "Computer Vision과 Multimodal AI를 중심으로 연구하고, 모델을 서비스로 연결하는 MLOps를 배우고 있습니다."
+affiliation: "순천향대학교"
+history: "전 서울대학교 CAPP Lab IMSI 학부 연구생 · SANDL 팀 팀장 (2026.06–2026.12)"
+links:
+  - { label: "GitHub", url: "https://github.com/kiseonghwang" }
+  - { label: "Email", url: "mailto:ks.hwang.0313@gmail.com" }
+  - { label: "한눈에 보는 포트폴리오 (Notion)", url: "https://www.notion.so/6d829d5c8faf45ea9a9c3344a5d1e1fc?source=copy_link" }
+featured:
+  status: "ICCE-Asia 2026 Oral · 공동 제1저자"
+  title: "WSPolypNet: Weakly Supervised Polyp Localization in Colonoscopy Videos"
+  summary: "프레임마다 상자를 그리지 않고, 영상 단위 라벨만으로 대장내시경 영상 속 용종의 위치를 찾습니다."
+  url: /research/wspolypnet/
+  figure: /assets/images/research/wspolypnet-pipeline.png
+  caption: "3D CNN의 CAM으로 후보 지점을 고르고, MedSAM2가 마스크를 영상 전체로 전파한다. (그림을 누르면 크게 보입니다)"
+  metrics:
+    - { value: "43.68%", label: "CorLoc@0.5 (single-view 33.72%)" }
+    - { value: "30.97%", label: "작은 용종 CorLoc@0.5 (16.01%에서 개선)" }
+    - { value: "94.51%", label: "Recall" }
+works:
+  - title: "SpecRule: Automated Discovery of Interpretable Spectral Rules for Hyperspectral Classification"
+    meta: "ICCE-Asia 2026 채택"
+  - title: "큐싱 공격 탐지를 위한 AutoML 기반 악성 URL 분류 기술 연구 및 서비스 구현"
+    meta: "KCI 논문 · 2024"
+  - title: "Neurise Project"
+    meta: "개인 프로젝트 · 2026"
+    url: "https://github.com/kiseonghwang/Neurise-Project-for-Mac"

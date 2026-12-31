@@ -1,6 +1,6 @@
 # 로봇 맵 데이터. 글을 추가할 때는 이 파일만 고친다.
 # col,row 를 생략하면 묶음 안 빈 칸에 자동 배치된다. title_dx 는 선을 피해 묶음 제목을 오른쪽으로 옮기는 값.
-start: [node, urdf, gate, grid] # 묶음마다 "여기서 시작"을 붙일 노드
+start: [node, urdf, gate, grid, nav2] # 묶음마다 "여기서 시작"을 붙일 노드
 # 공부 순서. 지도의 번호는 이 목록의 차례대로 매겨진다. 순서를 바꾸려면 여기서 위치만 옮긴다.
 study:
   # ① ROS 2 기초
@@ -52,12 +52,18 @@ study:
   - c_metrics
   - c_tmetrics
   - c_eval
+  # ⑤ 자율주행
+  - nav2
+  - amcl
+  - costmap
+  - plan
+  - cancel
 groups:
   - { id: ros, title: "① ROS 2 기초", cols: [0, 3], rows: [0, 4] }
   - { id: sim, title: "② 로봇 모델·시뮬레이션", cols: [4, 7], rows: [0, 4] }
   - { id: safety, title: "③ 안전", cols: [8, 9], rows: [0, 4] }
   - { id: slam, title: "④ 지도 작성 (SLAM)", cols: [0, 6], rows: [5, 9] }
-  - { id: next, title: "⑤ 다음 단계 (예정)", cols: [7, 9], rows: [5, 9], title_dx: 70 }
+  - { id: next, title: "⑤ 자율주행 (Nav2)", cols: [7, 9], rows: [5, 9], title_dx: 70 }
 nodes:
   - { id: "node", group: "ros", label: "Node", kind: "concept", star: 4, status: "done", url: "/robot/node/", col: 1, row: 2 }
   - { id: "topic", group: "ros", label: "Topic", kind: "concept", star: 4, status: "done", url: "/robot/topic/", col: 2, row: 2 }
@@ -108,9 +114,11 @@ nodes:
   - { id: "n_verify", group: "safety", label: "verify_m1.py", kind: "code", star: 1, status: "done", note: "M1 기능 기준을 자동으로 다시 확인하는 회귀 검증 스크립트입니다.", col: 8, row: 0 }
   - { id: "n_rviz", group: "sim", label: "RViz 화면 설정", kind: "code", star: 1, status: "done", note: "sim.rviz와 slam.rviz. 시뮬레이션·SLAM 화면 배치를 저장한 파일입니다.", col: 7, row: 2 }
   - { id: "n_build", group: "sim", label: "패키지 빌드 설정", kind: "code", star: 1, status: "done", note: "package.xml, CMakeLists.txt, setup.py, setup.cfg. 패키지의 의존성·실행 노드·설치 규칙을 정합니다.", col: 5, row: 3 }
-  - { id: "amcl", group: "next", label: "AMCL 위치 추정", kind: "concept", status: "planned", col: 7, row: 8 }
-  - { id: "nav2", group: "next", label: "Nav2 자율주행", kind: "concept", status: "planned", col: 7, row: 7 }
-  - { id: "cancel", group: "next", label: "E-stop 시 목표 취소", kind: "concept", status: "planned", col: 9, row: 5 }
+  - { id: "amcl", group: "next", label: "AMCL 위치 추정", kind: "concept", star: 5, status: "done", url: "/robot/amcl/", col: 7, row: 8 }
+  - { id: "nav2", group: "next", label: "Nav2 자율주행", kind: "concept", star: 5, status: "done", url: "/robot/nav2/", col: 7, row: 7 }
+  - { id: "costmap", group: "next", label: "Costmap·Inflation", kind: "concept", star: 4, status: "done", url: "/robot/costmap/", col: 8, row: 9 }
+  - { id: "plan", group: "next", label: "Planner·Controller", kind: "concept", star: 4, status: "done", url: "/robot/planner_controller/", col: 8, row: 8 }
+  - { id: "cancel", group: "next", label: "E-stop 시 목표 취소", kind: "concept", star: 5, status: "done", url: "/robot/estop_goal_cancel/", col: 9, row: 5 }
   - { id: "guide", group: "next", label: "안내 행동", kind: "concept", status: "planned", col: 7, row: 6 }
 edges:
   - { from: node, to: topic, type: "바탕 개념", text: "노드끼리 데이터를 주고받는 기본 통로" }
@@ -125,10 +133,14 @@ edges:
   - { from: tf, to: slam, type: "바탕 개념", text: "SLAM은 좌표 트리 위에 map을 더함" }
   - { from: slam, to: grid, type: "결과물", text: "SLAM이 만든 지도는 점유 격자" }
   - { from: diff, to: exp, type: "실험", text: "바퀴 간격을 틀리게 넣어 영향을 확인" }
-  - { from: slam, to: amcl, type: "다음 단계", text: "저장한 지도에서 AMCL로 위치를 추정할 예정" }
-  - { from: amcl, to: nav2, type: "다음 단계", text: "Nav2가 추정 위치를 써서 주행할 예정" }
-  - { from: action, to: nav2, type: "다음 단계", text: "Nav2 목표를 Action으로 보낼 예정" }
-  - { from: gate, to: cancel, type: "다음 단계", text: "E-stop 해제 후 재출발을 막으려고 목표도 취소할 예정" }
+  - { from: slam, to: amcl, type: "바탕 개념", text: "SLAM으로 저장한 지도에서 AMCL이 위치를 추정" }
+  - { from: amcl, to: nav2, type: "데이터 전달", text: "Nav2가 추정 위치를 써서 주행" }
+  - { from: action, to: nav2, type: "바탕 개념", text: "Nav2 목표를 Action으로 보냄" }
+  - { from: grid, to: costmap, type: "바탕 개념", text: "저장한 점유 격자가 전역 costmap의 바탕" }
+  - { from: costmap, to: plan, type: "데이터 전달", text: "비용을 보고 길과 속도를 정함" }
+  - { from: nav2, to: plan, type: "구성", text: "길 짜기와 따라가기를 두 서버가 나눠 맡음" }
+  - { from: cancel, to: nav2, type: "안전", text: "비상정지 때 Nav2의 목표를 취소" }
+  - { from: gate, to: cancel, type: "안전", text: "게이트는 바퀴를 세우고, 이 노드는 목표를 없앰" }
   - { from: nav2, to: guide, type: "다음 단계", text: "안내 행동이 Nav2를 불러 쓸 예정" }
   - { from: node, to: c_pub, type: "개념 → 코드", text: "Node 개념을 거리 값을 내보내는 Python 노드로 구현" }
   - { from: topic, to: c_sub, type: "개념 → 코드", text: "토픽으로 온 거리를 받아 장애물 경고를 냄" }

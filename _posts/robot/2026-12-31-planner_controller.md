@@ -66,3 +66,4 @@ RPP는 장애물을 **옆으로 피하지 않습니다**. 경로를 충실히 �
 
 - [Nav2 자율주행](/robot/nav2/) · 구성: 길 짜기와 따라가기를 두 서버가 나눠 맡음
 - [Costmap과 Inflation](/robot/costmap/) · 데이터 전달: 비용을 보고 길과 속도를 정함
+- [nav2.yaml](/robot/nav2_yaml_code/) · 개념 → 코드: 제어기 종류와 속도, 도착 기준을 정함

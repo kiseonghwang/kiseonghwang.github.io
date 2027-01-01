@@ -54,10 +54,14 @@ study:
   - c_eval
   # ⑤ 자율주행
   - nav2
+  - c_nlaunch
   - amcl
   - costmap
   - plan
+  - c_nyaml
+  - c_navclient
   - cancel
+  - c_ecancel
 groups:
   - { id: ros, title: "① ROS 2 기초", cols: [0, 3], rows: [0, 4] }
   - { id: sim, title: "② 로봇 모델·시뮬레이션", cols: [4, 7], rows: [0, 4] }
@@ -119,7 +123,11 @@ nodes:
   - { id: "costmap", group: "next", label: "Costmap·Inflation", kind: "concept", star: 4, status: "done", url: "/robot/costmap/", col: 8, row: 9 }
   - { id: "plan", group: "next", label: "Planner·Controller", kind: "concept", star: 4, status: "done", url: "/robot/planner_controller/", col: 8, row: 8 }
   - { id: "cancel", group: "next", label: "E-stop 시 목표 취소", kind: "concept", star: 5, status: "done", url: "/robot/estop_goal_cancel/", col: 9, row: 5 }
-  - { id: "guide", group: "next", label: "안내 행동", kind: "concept", status: "planned", col: 7, row: 6 }
+  - { id: "guide", group: "next", label: "안내 행동", kind: "concept", status: "planned", col: 8, row: 5 }
+  - { id: "c_navclient", group: "next", label: "nav_client.py", kind: "code", star: 5, status: "done", url: "/robot/nav_client_code/", col: 7, row: 6 }
+  - { id: "c_nlaunch", group: "next", label: "nav2.launch.py", kind: "code", star: 3, status: "done", url: "/robot/nav2_launch_code/", col: 8, row: 7 }
+  - { id: "c_ecancel", group: "next", label: "목표 취소 노드", file: "estop_goal_canceller.py", kind: "code", star: 5, status: "done", url: "/robot/estop_goal_canceller_code/", col: 9, row: 6 }
+  - { id: "c_nyaml", group: "next", label: "nav2.yaml", kind: "code", star: 4, status: "done", url: "/robot/nav2_yaml_code/", col: 9, row: 8 }
 edges:
   - { from: node, to: topic, type: "바탕 개념", text: "노드끼리 데이터를 주고받는 기본 통로" }
   - { from: node, to: service, type: "바탕 개념", text: "노드가 요청을 받고 응답하는 방식" }
@@ -141,7 +149,14 @@ edges:
   - { from: nav2, to: plan, type: "구성", text: "길 짜기와 따라가기를 두 서버가 나눠 맡음" }
   - { from: cancel, to: nav2, type: "안전", text: "비상정지 때 Nav2의 목표를 취소" }
   - { from: gate, to: cancel, type: "안전", text: "게이트는 바퀴를 세우고, 이 노드는 목표를 없앰" }
-  - { from: nav2, to: guide, type: "다음 단계", text: "안내 행동이 Nav2를 불러 쓸 예정" }
+  - { from: c_navclient, to: guide, type: "다음 단계", text: "안내 행동이 이 클래스로 Nav2를 부를 예정" }
+  - { from: nav2, to: c_navclient, type: "개념 → 코드", text: "목표를 보내고 진행 상황과 결과를 받음" }
+  - { from: nav2, to: c_nlaunch, type: "개념 → 코드", text: "시뮬레이션 위에 Nav2를 얹어 한 번에 실행" }
+  - { from: cancel, to: c_ecancel, type: "개념 → 코드", text: "취소할 때를 정하고 Nav2에 취소를 요청" }
+  - { from: plan, to: c_nyaml, type: "개념 → 코드", text: "제어기 종류와 속도, 도착 기준을 정함" }
+  - { from: costmap, to: c_nyaml, type: "개념 → 코드", text: "몸체 모양과 여유 폭을 정함" }
+  - { from: c_nyaml, to: c_nlaunch, type: "설정", text: "Nav2 실행에 설정값을 넘김" }
+  - { from: c_nlaunch, to: c_ecancel, type: "실행", text: "Nav2와 함께 항상 켬" }
   - { from: node, to: c_pub, type: "개념 → 코드", text: "Node 개념을 거리 값을 내보내는 Python 노드로 구현" }
   - { from: topic, to: c_sub, type: "개념 → 코드", text: "토픽으로 온 거리를 받아 장애물 경고를 냄" }
   - { from: service, to: c_gserver, type: "개념 → 코드", text: "안내 모드를 켜고 끄는 요청에 응답" }

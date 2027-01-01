@@ -51,7 +51,7 @@ use_math: false
 
 `estop_goal_canceller`는 `nav2.launch.py`에서 항상 켜지며, 끄는 옵션을 두지 않았습니다. `/estop`은 게이트와 똑같이 두 가지 [QoS](/robot/qos/)로 구독해, 어느 설정으로 보낸 비상정지도 받습니다.
 
-모의 환경에서는 목표를 취소하자 45초 동안 다시 움직이지 않았습니다. 완성한 노드를 Gazebo에서 해제 후 60초 동안 지켜보는 시험은 아직 결과를 기록하지 않았습니다.
+모의 환경에서는 목표를 취소하자 45초 동안 다시 움직이지 않았습니다. 다만 지금의 노드 코드에는 변수 이름이 겹쳐 시작하자마자 멈추는 문제가 있습니다. 원인과 고치는 방법은 [코드 글](/robot/estop_goal_canceller_code/#이름이-겹쳐-생긴-문제)에 적었고, Gazebo 시험은 고친 코드로 다시 해야 합니다.
 
 ### 늦게 켜진 노드도 안전 상태를 알도록
 
@@ -61,3 +61,4 @@ use_math: false
 
 - [안전 게이트](/robot/safety_gate/) · 안전: 게이트는 바퀴를 세우고, 이 노드는 목표를 없앰
 - [Nav2 자율주행](/robot/nav2/) · 안전: 비상정지 때 Nav2의 목표를 취소
+- [estop_goal_canceller.py](/robot/estop_goal_canceller_code/) · 개념 → 코드: 취소할 때를 정하고 Nav2에 취소를 요청
